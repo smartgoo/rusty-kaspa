@@ -1,7 +1,7 @@
 #![allow(clippy::arithmetic_side_effects)]
 mod access;
 mod cache;
-mod db;
+pub mod db;
 mod errors;
 mod item;
 mod key;
