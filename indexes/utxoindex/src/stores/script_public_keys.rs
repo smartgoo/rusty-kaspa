@@ -26,7 +26,7 @@ pub const VERSION_TYPE_SIZE: usize = std::mem::size_of::<ScriptPublicKeyVersion>
 /// [`ScriptPublicKeyBucket`].
 /// Consists of 2 bytes of little endian [VersionType] bytes, followed by the script length (8) and by a variable size of [ScriptVec].
 #[derive(Eq, Hash, PartialEq, PartialOrd, Ord, Debug, Clone)]
-pub struct ScriptPublicKeyBucket(Vec<u8>);
+pub struct ScriptPublicKeyBucket(pub Vec<u8>);
 
 impl ScriptPublicKeyBucket {
     pub fn empty() -> Self {
@@ -117,7 +117,7 @@ pub type DaaScoreKey = BigEndianU64;
 /// Full [CompactUtxoEntry] access key.
 /// Consists of variable amount of bytes of [ScriptPublicKeyBucket], followed by [DaaScoreKey], and [TransactionOutpointKey].
 #[derive(Eq, Hash, PartialEq, Debug, Clone, Serialize, Deserialize)]
-struct UtxoEntryDbKey(Arc<Vec<u8>>);
+pub struct UtxoEntryDbKey(pub Arc<Vec<u8>>);
 
 impl Display for UtxoEntryDbKey {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -198,7 +198,7 @@ pub trait UtxoSetByScriptPublicKeyStore: UtxoSetByScriptPublicKeyStoreReader {
 #[derive(Clone)]
 pub struct DbUtxoSetByScriptPublicKeyStore {
     db: Arc<DB>,
-    access: CachedDbAccess<UtxoEntryDbKey, CompactUtxoEntry>,
+    pub access: CachedDbAccess<UtxoEntryDbKey, CompactUtxoEntry>,
 }
 
 impl DbUtxoSetByScriptPublicKeyStore {

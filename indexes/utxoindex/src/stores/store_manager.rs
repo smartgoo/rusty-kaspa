@@ -32,12 +32,12 @@ pub const UTXOINDEX_DB_VERSION: u16 = 1;
 
 #[derive(Clone)]
 pub struct Store {
-    utxoindex_tips_store: DbUtxoIndexTipsStore,
-    circulating_supply_store: DbCirculatingSupplyStore,
-    db_version_store: DbUtxoIndexDbMetaStore,
-    utxos_by_script_public_key_store: DbUtxoSetByScriptPublicKeyStore,
-    utxos_by_covenant_id_store: DbUtxoSetByCovenantIdStore,
-    covenant_tips_store: DbUtxoIndexTipsStore,
+    pub utxoindex_tips_store: DbUtxoIndexTipsStore,
+    pub circulating_supply_store: DbCirculatingSupplyStore,
+    pub db_version_store: DbUtxoIndexDbMetaStore,
+    pub utxos_by_script_public_key_store: DbUtxoSetByScriptPublicKeyStore,
+    pub utxos_by_covenant_id_store: DbUtxoSetByCovenantIdStore,
+    pub covenant_tips_store: DbUtxoIndexTipsStore,
 }
 
 impl Store {
